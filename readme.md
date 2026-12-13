@@ -1,4 +1,4 @@
-# Lumberjack LED Vial
+# Lumberjack Mod
 
 ## Through-hole ortholinear 60% keyboard PCB
 
@@ -24,21 +24,21 @@ LED polarity is configured as active HIGH, matching the Rev1.9 PCB: both LED cat
 
 ## Building the Vial firmware
 
-Use a Vial-QMK checkout rather than upstream QMK. Copy this repository's keyboard files into `keyboards/lumberjack_led_vial/` within the Vial-QMK tree.
+Use a Vial-QMK checkout rather than upstream QMK. Copy this repository's keyboard files into `keyboards/lumberjack_mod/` within the Vial-QMK tree.
 
 From the root of that tree, run:
 
 ```sh
-make lumberjack_led_vial:vial
+make lumberjack_mod:vial
 ```
 
 Alternatively, using the QMK CLI (for example, in QMK MSYS):
 
 ```sh
-qmk compile -kb lumberjack_led_vial -km vial
+qmk compile -kb lumberjack_mod -km vial
 ```
 
-Expected firmware output: `lumberjack_led_vial_vial.hex`.
+Expected firmware output: `lumberjack_mod_vial.hex`.
 
 ## Bootloader
 

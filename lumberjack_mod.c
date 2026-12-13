@@ -7,7 +7,7 @@
  * of the License, or (at your option) any later version.
  */
 
-#include "lumberjack_led_vial.h"
+#include "lumberjack_mod.h"
 
 /*
  * LED polarity: Active HIGH (Lumberjack Rev1.9)
