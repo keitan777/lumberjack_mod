@@ -29,7 +29,7 @@ jobs:
           cd vial-qmk
           git rev-parse HEAD
           make lumberjack_mod:vial
-          avr-size -C --mcu=atmega328p .build/lumberjack_mod_vial.elf
+          avr-size -B .build/lumberjack_mod_vial.elf
           avr-size -A .build/lumberjack_mod_vial.elf
       - uses: actions/upload-artifact@v4
         with:
