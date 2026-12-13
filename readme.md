@@ -1,4 +1,6 @@
-# Lumberjack ## Through-hole ortholinear 60% keyboard PCB
+# Lumberjack LED Vial
+
+## Through-hole ortholinear 60% keyboard PCB
 
 ![lumberjack](https://github.com/peej/lumberjack-keyboard/raw/master/images/pcb.jpg)
 
@@ -7,9 +9,36 @@
 * Keyboard Maintainer: [Paul James](https://github.com/peej)
 * Hardware Supported: ATMEGA328p with vusb [PCB](https://github.com/peej/lumberjack-keyboard)
 
-Make example for this keyboard (after setting up your build environment):
+## Vial port and modifications
 
-    make peej/lumberjack:default
+This fork adds Vial support and custom GPIO LED control for the ATmega328P-based Lumberjack.
+
+- VIA and Vial are enabled for the `vial` keymap.
+- Four default keymap layers (0–3) are provided.
+- A Vial keyboard definition, unique keyboard ID, and physical unlock combination are included.
+- Dynamic Tap Dance and Combo are supported. Eight entries of each were reported working on the original hardware; explicit entry limits are not yet configured in this repository.
+- Key Override and QMK Settings are disabled.
+- Custom LED control uses C5 (LED1) and C4 (LED2). The intended behavior is LED1 on when idle and off while a key is held, and LED2 on when a non-base layer is active.
+
+The LED polarity correction is pending. The imported source has not yet been verified against the original archive or rebuilt.
+
+## Building the Vial firmware
+
+Use a Vial-QMK checkout rather than upstream QMK. Copy this repository's keyboard files into `keyboards/lumberjack_led_vial/` within the Vial-QMK tree.
+
+From the root of that tree, run:
+
+```sh
+make lumberjack_led_vial:vial
+```
+
+Alternatively, using the QMK CLI (for example, in QMK MSYS):
+
+```sh
+qmk compile -kb lumberjack_led_vial -km vial
+```
+
+Expected firmware output: `lumberjack_led_vial_vial.hex`.
 
 ## Bootloader
 
