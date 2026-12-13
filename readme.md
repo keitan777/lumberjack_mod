@@ -1,4 +1,4 @@
-# Lumberjack Mod
+# Lumberjack Mod for Vial
 
 ## Through-hole ortholinear 60% keyboard PCB
 
