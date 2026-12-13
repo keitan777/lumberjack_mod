@@ -43,3 +43,11 @@ Expected firmware output: `lumberjack_mod_vial.hex`.
 ## Bootloader
 
 Use usbasploader in [hsgw's repository](https://github.com/hsgw/USBaspLoader/tree/plaid).
+
+## License
+
+The original [Lumberjack keyboard hardware project](https://github.com/peej/lumberjack-keyboard) by Paul James is licensed under the MIT License. Its original copyright and license notice are preserved in [LICENSE-MIT](LICENSE-MIT).
+
+The QMK-derived firmware source files retain their existing GNU GPL version 2 or later notices. See [LICENSE](LICENSE) for the GPL version 2 text. The MIT notice does not relicense GPL-covered files.
+
+Compiled firmware incorporating Vial-QMK is subject to the applicable GPL terms. Distribution of binaries must include or otherwise provide corresponding source as required by the GPL, including the matching Vial-QMK revision and build scripts.
