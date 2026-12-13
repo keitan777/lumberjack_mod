@@ -16,7 +16,7 @@ This fork adds Vial support and custom GPIO LED control for the ATmega328P-based
 - VIA and Vial are enabled for the `vial` keymap.
 - Four default keymap layers (0–3) are provided.
 - A Vial keyboard definition, unique keyboard ID, and physical unlock combination are included.
-- Dynamic Tap Dance and Combo are supported. Eight entries of each were reported working on the original hardware; explicit entry limits are not yet configured in this repository.
+- Dynamic Tap Dance and Combo are supported. Eight entries of each are explicitly configured in `keymaps/vial/config.h`. The configuration has been tested successfully on hardware by the maintainer.
 - Key Override and QMK Settings are disabled.
 - Custom LED control uses C5 (LED1) and C4 (LED2). The intended behavior is LED1 on when idle and off while a key is held, and LED2 on when a non-base layer is active.
 
