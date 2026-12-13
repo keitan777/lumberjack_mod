@@ -1,0 +1,40 @@
+name: Build Vial firmware
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: keyboard-source
+      - uses: actions/checkout@v4
+        with:
+          repository: vial-kb/vial-qmk
+          ref: vial
+          submodules: recursive
+          path: vial-qmk
+      - name: Build and report memory usage
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p vial-qmk/keyboards/lumberjack_mod
+          cp -r keyboard-source/keyboard.json keyboard-source/lumberjack_mod.c keyboard-source/lumberjack_mod.h keyboard-source/keymaps vial-qmk/keyboards/lumberjack_mod/
+          cd vial-qmk
+          git rev-parse HEAD
+          make lumberjack_mod:vial
+          avr-size -C --mcu=atmega328p .build/lumberjack_mod_vial.elf
+          avr-size -A .build/lumberjack_mod_vial.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumberjack_mod_vial
+          path: |
+            vial-qmk/lumberjack_mod_vial.hex
+            vial-qmk/.build/lumberjack_mod_vial.elf
+          if-no-files-found: error
