@@ -10,13 +10,13 @@
 #include "lumberjack_led_vial.h"
 
 /*
- * LED polarity
- * LED cathode connected to MCU pin:
- * LOW  = ON
- * HIGH = OFF
+ * LED polarity: Active HIGH (Lumberjack Rev1.9)
+ * LED cathodes are connected to GND.
+ * HIGH = ON
+ * LOW  = OFF
  */
-#define LED_ON(pin) gpio_write_pin_low(pin)
-#define LED_OFF(pin) gpio_write_pin_high(pin)
+#define LED_ON(pin)  gpio_write_pin_high(pin)
+#define LED_OFF(pin) gpio_write_pin_low(pin)
 
 static uint8_t pressed_keys = 0;
 
