@@ -20,7 +20,7 @@ This fork adds Vial support and custom GPIO LED control for the ATmega328P-based
 - Key Override and QMK Settings are disabled.
 - Custom LED control uses C5 (LED1) and C4 (LED2). The intended behavior is LED1 on when idle and off while a key is held, and LED2 on when a non-base layer is active.
 
-The LED polarity correction is pending. The imported source has not yet been verified against the original archive or rebuilt.
+LED polarity is configured as active HIGH, matching the Rev1.9 PCB: both LED cathodes are connected to GND. The polarity correction has not yet been rebuilt or tested on hardware. The imported source has not yet been verified against the original archive or rebuilt.
 
 ## Building the Vial firmware
 
